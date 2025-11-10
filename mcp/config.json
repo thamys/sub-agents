@@ -1,0 +1,122 @@
+{
+  "$schema": "./schema.json",
+  "description": "MCP (Model Context Protocol) server configuration - agnostic for Claude, Cursor, and other AI assistants",
+  "servers": {
+    "clickup": {
+      "description": "ClickUp task management integration",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-clickup"
+      ],
+      "env": {
+        "CLICKUP_API_KEY": "${CLICKUP_API_KEY}",
+        "CLICKUP_TEAM_ID": "${CLICKUP_TEAM_ID}"
+      },
+      "tools": [
+        "getTaskByUrl",
+        "updateTaskDescription",
+        "createSubtask",
+        "getTasks",
+        "updateTask",
+        "createTask"
+      ],
+      "requiredFor": [
+        "clickup-refiner"
+      ]
+    },
+    "github": {
+      "description": "GitHub repository and project management",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "GITHUB_OWNER": "${GITHUB_OWNER}",
+        "GITHUB_REPO": "${GITHUB_REPO}"
+      },
+      "tools": [
+        "getIssue",
+        "createIssue",
+        "updateIssue",
+        "addComment",
+        "listIssues",
+        "createProject",
+        "addToProject"
+      ],
+      "requiredFor": [
+        "github-product-owner"
+      ]
+    },
+    "browser": {
+      "description": "Browser automation for web scraping and testing",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ],
+      "tools": [
+        "navigate",
+        "screenshot",
+        "click",
+        "fill",
+        "evaluate"
+      ],
+      "requiredFor": []
+    },
+    "filesystem": {
+      "description": "Extended filesystem operations",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem"
+      ],
+      "args_custom": [
+        "/Users/thamys/Codes"
+      ],
+      "tools": [
+        "readFile",
+        "writeFile",
+        "createDirectory",
+        "listDirectory",
+        "deleteFile",
+        "moveFile",
+        "searchFiles"
+      ],
+      "requiredFor": [
+        "code-reviewer"
+      ]
+    }
+  },
+  "compatibility": {
+    "claude": {
+      "configPath": "~/.claude/mcp.json",
+      "format": "claude-specific",
+      "instructions": "See docs/claude/setup.md"
+    },
+    "cursor": {
+      "configPath": ".cursor/mcp.json",
+      "format": "cursor-specific",
+      "instructions": "See docs/cursor/setup.md"
+    },
+    "vscode": {
+      "configPath": ".vscode/mcp.json",
+      "format": "standard",
+      "instructions": "Install MCP extension and copy config"
+    }
+  },
+  "environment": {
+    "required": [
+      "CLICKUP_API_KEY",
+      "CLICKUP_TEAM_ID",
+      "GITHUB_TOKEN"
+    ],
+    "optional": [
+      "GITHUB_OWNER",
+      "GITHUB_REPO"
+    ],
+    "setup": "Copy .env.example to .env and fill in your API keys"
+  }
+}

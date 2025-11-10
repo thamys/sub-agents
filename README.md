@@ -1,253 +1,467 @@
-# Claude Agents
+# AI Agents & Rules - Agnostic Configuration
 
-Este repositório contém uma coleção centralizada de agentes Claude Code para gerenciamento de tarefas, organização de projetos e expertise técnica. Os agentes são armazenados no diretório `agents/` e podem ser linkados globalmente para uso em diferentes plataformas e IDEs.
+This repository contains a centralized collection of **AI agents** and **development rules** designed to work across multiple AI-powered development tools including Claude Code, Cursor IDE, VS Code with AI extensions, and more.
 
-## 🚀 Agentes Disponíveis
+## 🎯 Purpose
 
-### Agentes de Gerenciamento de Tarefas
-- **clickup-refiner**: Converte tarefas do ClickUp em User Stories estruturadas com critérios de aceitação e subtarefas para equipes Backend/Frontend/Design/QA
+Provide a unified, platform-agnostic set of:
+- **Agents**: Specialized AI assistants for specific tasks
+- **Rules**: Development standards and best practices
+- **MCP Configs**: Model Context Protocol server configurations
 
-### Agentes de Expertise Técnica
-- **code-reviewer**: Realiza revisões de código sênior abrangentes, cobrindo princípios de engenharia, segurança, performance e uso de frameworks
+## 📁 Repository Structure
 
-## 📦 Instalação e Configuração
-
-### 1. Clone do Repositório
-```bash
-git clone https://github.com/seu-usuario/claude-agents.git
-cd claude-agents
+```
+claude-sub-agents/
+├── agents/                    # 🤖 Agnostic agent definitions
+│   ├── clickup-refiner.md
+│   ├── code-reviewer.md
+│   ├── github-product-owner.md
+│   └── nextjs-architecture-expert.md
+│
+├── rules/                     # 📋 Agnostic development rules
+│   ├── engineer-principles.md
+│   ├── security-standards.md
+│   ├── performance-optimization.md
+│   ├── nestjs-module-development.md
+│   ├── blockchain-development.md
+│   ├── observability-monitoring.md
+│   └── governance-quality-gates.md
+│
+├── mcp/                       # 🔌 MCP server configurations
+│   └── config.json
+│
+├── docs/                      # 📚 Platform-specific documentation
+│   ├── claude/
+│   │   └── setup.md          # Claude Code setup guide
+│   └── cursor/
+│       └── setup.md          # Cursor IDE setup guide
+│
+├── claude/                    # [DEPRECATED] Legacy Claude-specific
+├── cursor/                    # [DEPRECATED] Legacy Cursor-specific
+├── .env.example              # Environment variable template
+├── README.md                 # This file
+└── CLAUDE.md                 # Claude Code project instructions
 ```
 
-### 2. Configuração de Symlink Global
+## 🚀 Quick Start
 
-Para usar os agentes globalmente no Claude Code:
+### For Claude Code Users
 
 ```bash
-# Criar diretório de configuração do Claude se não existir
+# 1. Clone repository
+git clone https://github.com/your-org/claude-sub-agents.git
+cd claude-sub-agents
+
+# 2. Setup symlink
 mkdir -p ~/.claude
-
-# Criar symlink para os agentes
 ln -sf "$(pwd)/agents" ~/.claude/agents
+
+# 3. Configure MCP servers
+cp mcp/config.json ~/.claude/mcp.json
+# Edit ~/.claude/mcp.json and add your API keys
 ```
 
-### 3. Verificar Instalação
+**Detailed Instructions**: [docs/claude/setup.md](docs/claude/setup.md)
+
+### For Cursor IDE Users
+
 ```bash
-# Verificar se o symlink foi criado corretamente
-ls -la ~/.claude/agents
+# 1. Clone repository
+git clone https://github.com/your-org/claude-sub-agents.git
+cd claude-sub-agents
 
-# Deve mostrar algo como:
-# lrwxr-xr-x  1 user  staff  XX XXX XX XX:XX agents -> /caminho/para/claude-agents/agents
+# 2. Copy rules to your project (or use globally)
+cd ~/your-project
+cp ~/path/to/claude-sub-agents/rules/*.md .cursor/rules/
+
+# 3. Create .cursorrules file
+cat rules/engineer-principles.md rules/security-standards.md > .cursorrules
 ```
 
-## 🛠️ Uso em Diferentes Plataformas
+**Detailed Instructions**: [docs/cursor/setup.md](docs/cursor/setup.md)
 
-### Claude Code (claude.ai/code)
+## 🤖 Available Agents
 
-Os agentes ficam automaticamente disponíveis através do symlink:
+Agents are specialized AI assistants that perform specific tasks.
+
+### Task Management Agents
+
+#### clickup-refiner
+Converts ClickUp tasks into structured User Stories with acceptance criteria and subtasks.
+
+**Usage in Claude Code**:
+```
+"Please refine this ClickUp task: https://app.clickup.com/t/12345678"
+```
+
+**Required MCP**: ClickUp server
+
+**Features**:
+- Converts tasks to User Story format: "Como [persona], Quero [ação], Para [benefício]"
+- Creates acceptance criteria using BDD format: "Dado que / Quando / Então"
+- Generates subtasks for Backend, Frontend, Design, and QA teams
+- Includes Definition of Done checklist
+
+---
+
+#### github-product-owner
+Transforms raw ideas into GitHub issues with proper User Story format and organized subtasks.
+
+**Usage in Claude Code**:
+```
+"Convert this feature idea into a GitHub issue: user authentication system"
+```
+
+**Required MCP**: GitHub server
+
+**Features**:
+- Creates structured User Stories
+- Generates acceptance criteria and Definition of Done
+- Creates subtasks for different teams
+- Organizes issues in GitHub Projects
+
+---
+
+### Technical Expertise Agents
+
+#### code-reviewer
+Performs comprehensive senior-level code reviews covering engineering principles, security, performance, and framework usage.
+
+**Usage in Claude Code**:
+```
+"Review the authentication module I just implemented"
+```
+
+**Review Aspects**:
+- SOLID principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion)
+- KISS (Keep It Simple)
+- DRY (Don't Repeat Yourself)
+- Security vulnerabilities
+- Performance optimization
+- Framework best practices
+- Package audit and CVE detection
+
+**Output Format**:
+- Executive Summary with grades (A-F)
+- Detailed findings by section
+- Duplication analysis table
+- Framework underutilization table
+- Evidence and recommendations
+
+---
+
+#### nextjs-architecture-expert
+Provides Next.js 14/15 architecture guidance, App Router patterns, Server Components best practices, and performance optimization.
+
+**Usage in Claude Code**:
+```
+"How should I structure my Next.js 15 app with App Router?"
+```
+
+**Expertise Areas**:
+- Next.js App Router (file-based routing, layouts, route groups)
+- Server Components & Client Components patterns
+- Performance optimization (ISR, PPR, streaming)
+- Version migration (Next.js 14 → 15)
+- Monorepo architecture
+- Caching strategies
+- Server Actions and middleware
+
+---
+
+## 📋 Available Rules
+
+Rules are development standards and best practices that guide AI behavior.
+
+### Core Principles
+
+#### engineer-principles.md
+Comprehensive guide to SOLID, KISS, and DRY principles with TypeScript examples.
+
+**Contents**:
+- Single Responsibility Principle (SRP)
+- Open/Closed Principle (OCP)
+- Liskov Substitution Principle (LSP)
+- Interface Segregation Principle (ISP)
+- Dependency Inversion Principle (DIP)
+- KISS (Keep It Simple, Stupid)
+- DRY (Don't Repeat Yourself)
+
+**Applies to**: `**/*.ts`, `**/*.js`, `**/*.sol`
+
+---
+
+#### security-standards.md
+Security best practices for blockchain applications and secure coding.
+
+**Contents**:
+- Input validation and sanitization
+- Secret management
+- Transaction signing security
+- Access control and authorization
+- Audit logging and compliance
+
+**Applies to**: `**/*.ts`, `**/*.js`, `**/*.sol`
+
+---
+
+#### performance-optimization.md
+Performance optimization strategies and profiling techniques.
+
+**Contents**:
+- Database query optimization
+- Caching strategies
+- Memory management
+- CPU profiling
+- Network optimization
+
+**Applies to**: `**/*.ts`, `**/*.js`
+
+---
+
+### Framework-Specific Rules
+
+#### nestjs-module-development.md
+NestJS module development standards for enterprise applications.
+
+**Contents**:
+- Module architecture with dependency injection
+- Service development patterns
+- Controller best practices
+- Testing requirements
+- Package distribution standards
+
+**Applies to**: `**/*.module.ts`, `**/*.service.ts`, `**/*.controller.ts`
+
+---
+
+#### blockchain-development.md
+Blockchain development guidelines for smart contracts and Web3 integration.
+
+**Contents**:
+- Smart contract development
+- Web3 integration patterns
+- Gas optimization
+- Security considerations
+- Testing strategies
+
+**Applies to**: `**/*.sol`, `**/*.ts`
+
+---
+
+### Operations Rules
+
+#### observability-monitoring.md
+Logging, metrics, and monitoring best practices.
+
+**Contents**:
+- Structured logging
+- Metrics collection
+- Distributed tracing
+- Error tracking
+- Performance monitoring
+
+---
+
+#### governance-quality-gates.md
+Quality gates and governance processes.
+
+**Contents**:
+- Code review requirements
+- Testing coverage thresholds
+- Security scan requirements
+- Documentation standards
+- Release processes
+
+---
+
+## 🔌 MCP Server Configuration
+
+The repository includes a platform-agnostic MCP configuration in `mcp/config.json`.
+
+### Supported Servers
+
+- **ClickUp**: Task management and refinement
+- **GitHub**: Issue and project management
+- **Browser**: Web automation and scraping
+- **Filesystem**: Extended file operations
+
+### Environment Variables
+
+Create a `.env` file in the repository root:
+
+```bash
+# ClickUp
+CLICKUP_API_KEY=your_clickup_api_key
+CLICKUP_TEAM_ID=your_team_id
+
+# GitHub
+GITHUB_TOKEN=your_github_token
+GITHUB_OWNER=your_github_username_or_org
+GITHUB_REPO=your_repository_name
+```
+
+## 🛠️ Platform-Specific Setup
+
+### Claude Code
+
+Agents are used via the Task tool with automatic sub-agent invocation:
 
 ```javascript
-// Uso via Task tool
 await Task({
-  subagent_type: "clickup-refiner",
-  description: "Refine ClickUp task",
-  prompt: "Please refine this ClickUp task: https://app.clickup.com/t/12345678"
+  subagent_type: "code-reviewer",
+  description: "Review authentication module",
+  prompt: "Review the new JWT authentication implementation"
 });
 ```
 
+**See**: [docs/claude/setup.md](docs/claude/setup.md)
+
 ### Cursor IDE
 
-Para usar no Cursor, você pode:
+Rules are applied via `.cursorrules` files:
 
-1. **Via Configuração Local**: Copie os arquivos de agente para o projeto local
 ```bash
-cp ~/.claude/agents/* ./cursor-agents/
+# Create project rules
+cat rules/engineer-principles.md > .cursorrules
 ```
 
-2. **Via Configuração Global**: Configure o Cursor para usar os agentes globais
-```json
-// .cursor/settings.json
-{
-  "claude.agents.path": "~/.claude/agents"
-}
+Agents are used as context in `.cursorrules`:
+
+```bash
+# Add agent instructions to rules
+cat agents/code-reviewer.md >> .cursorrules
 ```
 
-3. **Uso direto via prompts**:
-```
-@clickup-refiner Please refine this task into a proper User Story format
-```
-
-### GitHub Copilot / Codex
-
-Para integração com outros sistemas:
-
-1. **Via API Wrapper**: Crie um wrapper que carrega os agentes
-```python
-import os
-import yaml
-
-def load_agent(agent_name):
-    agent_path = os.path.expanduser(f"~/.claude/agents/{agent_name}.md")
-    with open(agent_path, 'r') as f:
-        content = f.read()
-        # Parse YAML frontmatter and content
-        return parse_agent(content)
-```
-
-2. **Via Configuração de Contexto**: Use os agentes como contexto em prompts
-```python
-agent_context = load_agent("code-reviewer")
-prompt = f"{agent_context}\n\nPlease review this code:\n{code}"
-```
+**See**: [docs/cursor/setup.md](docs/cursor/setup.md)
 
 ### VS Code
 
-Configure via extensões Claude ou através de configuração local:
+1. Install AI extension (GitHub Copilot, Claude extension, etc.)
+2. Copy rules to workspace: `.vscode/rules/`
+3. Configure extension to use rules as context
 
-```json
-// settings.json
-{
-  "claude.agents.directory": "~/.claude/agents",
-  "claude.agents.autoload": true
-}
+### Other IDEs
+
+The markdown format is platform-agnostic and can be adapted to any AI-powered IDE.
+
+## 📖 Documentation
+
+- **[Claude Code Setup](docs/claude/setup.md)** - Complete guide for Claude Code
+- **[Cursor IDE Setup](docs/cursor/setup.md)** - Complete guide for Cursor
+- **[MCP Configuration](mcp/config.json)** - MCP server configuration reference
+
+## 🔄 Migration from Legacy Structure
+
+### From Old Claude Structure
+
+```bash
+# Old: claude/agents/*.md
+# New: agents/*.md
+
+# Agents are already migrated
+# Update symlinks if using old path
+rm ~/.claude/agents
+ln -sf "$(pwd)/agents" ~/.claude/agents
 ```
 
-## 🏗️ Arquitetura dos Agentes
+### From Old Cursor Structure
 
-Todos os agentes seguem um formato markdown padronizado com frontmatter YAML:
+```bash
+# Old: cursor/rules/*.md
+# New: rules/*.md
+
+# Rules are already migrated
+# Update .cursorrules to point to new location
+cat rules/engineer-principles.md > .cursorrules
+```
+
+## 🤝 Contributing
+
+### Adding New Agents
+
+1. Create agent file in `agents/` directory
+2. Follow the established YAML frontmatter format:
 
 ```yaml
 ---
-name: nome-do-agente
-description: Descrição detalhada do agente com exemplos de uso
+name: my-agent
+description: Agent description with usage examples
 model: sonnet
 color: blue
-tools: ["*"]  # Opcional, padrão é todas as ferramentas
+tools: ["*"]  # Optional
 ---
 
-# Conteúdo do Agente
-
-Instruções detalhadas, exemplos e documentação do agente.
+# Agent content in markdown
 ```
 
-### Estrutura de Diretórios
-```
-claude-agents/
-├── README.md
-├── CLAUDE.md                 # Instruções para Claude Code
-├── agents/                   # Diretório principal dos agentes
-│   ├── clickup-refiner.md
-│   └── code-reviewer.md
-└── examples/                 # Exemplos de uso (opcional)
-```
+3. Document in this README
+4. Add platform-specific setup instructions if needed
 
-## 🔧 Desenvolvimento de Novos Agentes
+### Adding New Rules
 
-### 1. Criar Novo Agente
-```bash
-# Criar novo arquivo no diretório agents
-touch agents/novo-agente.md
-```
+1. Create rule file in `rules/` directory
+2. Add frontmatter with metadata:
 
-### 2. Estrutura Base
 ```yaml
 ---
-name: novo-agente
-description: |
-  Descrição detalhada do agente.
-
-  Exemplos de uso:
-  - Caso 1: descrição
-  - Caso 2: descrição
-model: sonnet
-color: green
-tools: ["*"]
+description: Rule description
+globs: ["**/*.ts", "**/*.tsx"]
+alwaysApply: true
 ---
 
-# Novo Agente
-
-## Propósito
-Descrição do propósito do agente.
-
-## Funcionalidades
-- Funcionalidade 1
-- Funcionalidade 2
-
-## Exemplos de Uso
-Exemplos práticos de como usar o agente.
+# Rule content in markdown
 ```
 
-### 3. Padrões de Desenvolvimento
+3. Document in this README
+4. Test with both Claude Code and Cursor
 
-Todos os agentes seguem localização em português e padrões específicos:
+### Testing Changes
 
-- **Formato User Stories**: "Como [persona], Quero [ação], Para [benefício]"
-- **Critérios de aceitação BDD**: Padrão "Dado que / Quando / Então"
-- **Definition of Done**: Inclui code review, testes (unit/integration/E2E), >80% cobertura, RBAC, atualizações de documentação e wiki
+1. Test agents in Claude Code
+2. Test rules in Cursor IDE
+3. Verify MCP configurations work
+4. Update documentation
 
-### 4. Testar Agente
-```bash
-# Testar via Claude Code
-claude task --agent novo-agente "Prompt de teste"
-```
+## 📜 Development Standards
 
-## 🔗 Integração com MCP Servers
+All agents and rules follow these standards:
 
-Os agentes são projetados para trabalhar com servidores MCP (Model Context Protocol):
+- **Language**: Portuguese for User Stories and Brazilian standards
+- **User Story Format**: "Como [persona], Quero [ação], Para [benefício]"
+- **Acceptance Criteria**: BDD format "Dado que / Quando / Então"
+- **Definition of Done**: Includes tests, coverage >80%, RBAC, documentation
+- **Code Quality**: SOLID, KISS, DRY principles
+- **Security**: Input validation, secret management, audit logging
 
-- **ClickUp MCP**: Operações de gerenciamento de tarefas
-- **Browser MCP**: Automação web
+## 🆘 Support
 
-### Configuração MCP
-```json
-// ~/.claude/mcp.json
-{
-  "servers": {
-    "clickup": {
-      "command": "mcp-clickup",
-      "args": ["--api-key", "$CLICKUP_API_KEY"]
-    },
-    "github": {
-      "command": "mcp-github",
-      "args": ["--token", "$GITHUB_TOKEN"]
-    }
-  }
-}
-```
+- **Issues**: [GitHub Issues](https://github.com/your-org/claude-sub-agents/issues)
+- **Documentation**: See `docs/` directory for platform-specific guides
+- **Updates**: `git pull origin main` to get latest agents and rules
 
-## 📚 Exemplos de Uso
+## 📄 License
 
-### Refinamento de Tarefas ClickUp
-```bash
-# Via Claude Code
-claude task --agent clickup-refiner "Refine esta tarefa: https://app.clickup.com/t/123456"
-```
-
-### Revisão de Código
-```bash
-# Via Claude Code
-claude task --agent code-reviewer "Review este módulo de autenticação"
-```
-
-## 🤝 Contribuição
-
-1. Fork o repositório
-2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
-3. Implemente o novo agente seguindo os padrões estabelecidos
-4. Teste o agente thoroughly
-5. Commit suas mudanças (`git commit -am 'Add: novo agente para X'`)
-6. Push para a branch (`git push origin feature/nova-feature`)
-7. Crie um Pull Request
-
-## 📄 Licença
-
-Este projeto está licenciado under MIT License - veja o arquivo [LICENSE](LICENSE) para detalhes.
-
-## 🆘 Suporte
-
-- **Issues**: Reporte problemas via [GitHub Issues](https://github.com/seu-usuario/claude-agents/issues)
-- **Documentação**: Consulte este README e os comentários nos arquivos dos agentes
-- **Claude Code**: Use `/help` para ajuda com Claude Code específica
+MIT License - See [LICENSE](LICENSE) for details
 
 ---
 
-**Nota**: Este repositório é otimizado para uso com Claude Code mas funciona com outras plataformas através de adaptações simples.
+## 🎓 Learning Resources
+
+### For Claude Code
+- [Claude Code Documentation](https://docs.claude.com/claude-code)
+- [MCP Protocol](https://modelcontextprotocol.org)
+
+### For Cursor IDE
+- [Cursor Documentation](https://cursor.sh/docs)
+- [Cursor Rules Guide](https://cursor.directory)
+
+### General
+- [SOLID Principles](https://en.wikipedia.org/wiki/SOLID)
+- [Agile User Stories](https://www.atlassian.com/agile/project-management/user-stories)
+- [BDD Acceptance Criteria](https://cucumber.io/docs/bdd/)
+
+---
+
+**Note**: This repository is designed to be platform-agnostic. Agents and rules work with Claude Code, Cursor IDE, VS Code, and other AI-powered development tools with minimal configuration.
